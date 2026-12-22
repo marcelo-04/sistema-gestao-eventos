@@ -20,7 +20,7 @@
                 <h2>Cadastro de Clientes</h2>
 
                 <!-- Formulário para cadastar clientes -->
-                <form action="formCliente">
+                <form id="formCliente">
 
                     <!-- Nome completo -->
                     <label for="nome">Nome completo:</label>
@@ -33,9 +33,9 @@
                     maxlength="20" required>
 
                     <!-- E-mail -->
-                    <label for="emai">E-mail:</label>
+                    <label for="email">E-mail:</label>
                     <input type="email" id="email" placeholder="cliente@email.com">
-
+                    
                     <!-- Endereço -->
                     <label for="endereco">Endereço</label>
                     <input type="text" id="endereco" placeholder="Digite o endereço" maxlength="200">
@@ -44,14 +44,15 @@
                     <button type="submit">Salvar Cliente</button>
                 </form>
 
-                <!-- ÁREA DE CLIENTES CADASTRADOS -->
-                <section class="lista-clientes">
+            </section>
+             <!-- Fim da seção de cadastro -->
+
+            <!-- ÁREA DE CLIENTES CADASTRADOS -->
+            <section class="lista-clientes">
                     <h2>Clientes Cadastrados</h2>
 
                     <!-- Lista preenchida pelo JavaScript -->
-                     <div id="listaClientes"></div>
-                </section>
-
+                    <div id="listaClientes"></div>
             </section>
       </main>
 

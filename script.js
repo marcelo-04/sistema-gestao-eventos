@@ -42,7 +42,7 @@ try {
    3. CADASTRAR CLIENTE
 ========================================== */
 // Executa quando o formulário é enviado.
-
+// Captura o envio do formulário
 formCliente.addEventListener("submit", function(event) {
 
     // Impede que a página seja recarregada.
