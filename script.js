@@ -1,16 +1,14 @@
-/* ==========================================
-   1. CAPTURAR ELEMENTOS DO HTML
-========================================== */
-
+/* 1. CAPTURAR ELEMENTOS DO HTML */
 // Localiza o formulário pelo ID.
 const formCliente = document.getElementById("formCliente");
 
 // Localiza a área onde os clientes serão exibidos.
 const listaClientes = document.getElementById("listaClientes");
 
-/* ==========================================
-   2. CARREGAR CLIENTES SALVOS
-========================================== */
+// Localiza o campo de pesquisa no HTML.
+const pesquisarCliente = document.getElementById("pesquisarCliente");
+
+/* 2. CARREGAR CLIENTES SALVOS */
 
 // Recupera os clientes armazenados no navegador.
 // Se não existir nenhum cadastro, utiliza uma lista vazia.
@@ -38,9 +36,7 @@ try {
     console.error("Erro ao carregar clientes:", erro);
 }
 
-/* ==========================================
-   3. CADASTRAR CLIENTE
-========================================== */
+/* 3. CADASTRAR CLIENTE */
 // Executa quando o formulário é enviado.
 // Captura o envio do formulário
 formCliente.addEventListener("submit", function(event) {
@@ -113,29 +109,41 @@ formCliente.addEventListener("submit", function(event) {
 
 });
 
-/* ==========================================
-   4. MOSTRAR CLIENTES CADASTRADOS
-========================================== */
+/* 4. MOSTRAR CLIENTES CADASTRADOS */
 
-function mostrarClientes() {
+// Recebe uma lista de clientes.
+// Se nenhuma lista for informada, utiliza todos os clientes.
+function mostrarClientes(lista = clientes) {
 
     // Limpa a lista antes de atualizar.
     listaClientes.replaceChildren();
 
-    // Verifica se existem clientes cadastrados.
-    if (clientes.length === 0) {
+    /* VERIFICAR RESULTADOS DA PESQUISA */
+    // Verifica se a lista está vazia.
+    if (lista.length === 0) {
 
+        // Cria um parágrafo para exibir a mensagem
         const mensagem = document.createElement("p");
 
-        mensagem.textContent = "Nenhum cliente cadastrado.";
+        //Verifica se existem clientes cadastrados
+        if (clientes.length === 0) {
 
+            // Nenhum cliente foi cadastrado ainda.
+            mensagem.textContent = "Nenhum cliente cadastrado.";
+        } else {
+            // Existem clientes, mas a pesquisa não encontrou resultados
+            mensagem.textContent = "Nenhum cliente encontrado para esta pesquisa."
+        }
+
+        // Mostra a mensagem na tela
         listaClientes.appendChild(mensagem);
-
+        
+        // Encerra a função
         return;
     }
 
     // Percorre todos os clientes cadastrados.
-    clientes.forEach(function(cliente) {
+    lista.forEach(function(cliente) {
 
         // Cria um elemento para representar o cliente.
         const div = document.createElement("div");
@@ -175,9 +183,41 @@ function mostrarClientes() {
     });
 }
 
-/* ==========================================
-   5. INICIALIZAR SISTEMA
-========================================== */
+/* 5. PESQUISAR CLIENTES PELO NOME */
+
+/* NORMALIZAR TEXTOS PARA PESQUISA */
+// Remove acentos e converte o texto para minúsculas
+function normalizarTexto(texto) {
+
+    return texto
+        .normalize("NFD") // Separa letras dos acentos
+        .replace(/[\u0300-\u036f]/g, "") // Remove os acentos
+        .toLowerCase(); // Converte para minúsculas
+}
+
+// Detecta quando o usuário digita no campo
+pesquisarCliente.addEventListener("input", function() {
+
+    //Noemaliza o texto digitado
+    const textoPesquisa = normalizarTexto (
+        pesquisarCliente.value.trim()
+    );
+
+    // Filtra os clientes pelo nome
+    const clientesFiltrados = clientes.filter(function(cliente) {
+
+        // Converte o nome para letras minúsculas
+        const nomeCliente = normalizarTexto(cliente.nome);
+
+        // Verifica se o nome contém o texto pesquisado
+        return nomeCliente.includes(textoPesquisa);
+    });
+
+    // Atualiza a lista com os resultados
+    mostrarClientes(clientesFiltrados);
+});
+
+/* 6. INICIALIZAR SISTEMA */
 
 // Mostra os clientes existentes ao abrir a página.
 mostrarClientes();
