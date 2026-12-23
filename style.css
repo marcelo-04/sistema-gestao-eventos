@@ -148,3 +148,18 @@ footer strong {
     }
 }
 
+/* BOTÃO EDITAR CLIENTE */
+
+.btn-editar {
+    background-color: #3498db;
+    color: white;
+    padding: 8px 15px;
+    margin-top: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Efeito ao passar o mouse */
+.btn-editar:hover {
+    background-color: #2980b9;
+}
