@@ -181,7 +181,7 @@ function mostrarClientes(lista = clientes) {
             mensagem.textContent = "Nenhum cliente cadastrado.";
         } else {
             // Existem clientes, mas a pesquisa não encontrou resultados
-            mensagem.textContent = "Nenhum cliente encontrado para esta pesquisa."
+            mensagem.textContent = "Nenhum cliente encontrado para esta pesquisa.";
         }
 
         // Mostra a mensagem na tela
@@ -271,7 +271,92 @@ function mostrarClientes(lista = clientes) {
         // Adiciona o botão ao cartão.
         div.appendChild(botaoEditar);
 
-        // Adiciona o cartão à lista.
+        /* BOTÃO EXCLUIR CLIENTE */
+
+        // Cria o botão Excluir.
+        const botaoExcluir = document.createElement("button");
+
+        // Define o texto apresentado no botão.
+        botaoExcluir.textContent = "🗑️ Excluir";
+
+        // Define o tipo do botão.
+        botaoExcluir.type = "button";
+
+        // Adiciona a classe CSS para personalização.
+        botaoExcluir.classList.add("btn-excluir");
+
+        // Detecta quando o usuário clica no botão.
+        botaoExcluir.addEventListener("click", function() {
+
+            // Solicita confirmação antes da exclusão.
+            const confirmar = confirm(
+                "Deseja realmente excluir o cliente " +
+                cliente.nome + "?"
+            );
+
+            // Se o usuário cancelar, interrompe a operação.
+            if (!confirmar) {
+                return;
+            }
+
+            // Cria uma nova lista sem o cliente selecionado.
+            const clientesAtualizados = clientes.filter(function(c) {
+
+                // Mantém os clientes com IDs diferentes.
+                return c.id !== cliente.id;
+
+            });
+
+            // Tenta salvar a lista atualizada no navegador.
+            try {
+
+                localStorage.setItem(
+                    "clientes",
+                    JSON.stringify(clientesAtualizados)
+                );
+
+            } catch (erro) {
+
+                // Registra o erro no Console.
+                console.error("Erro ao excluir cliente:", erro);
+
+                // Informa que a exclusão não foi concluída.
+                alert("Não foi possível excluir o cliente.");
+
+                return;
+            }
+
+            // Atualiza a lista em memória somente após salvar.
+            clientes = clientesAtualizados;
+
+            // Verifica se o cliente excluído estava sendo editado.
+            if (clienteEmEdicao === cliente.id) {
+
+                // Limpa o formulário.
+                formCliente.reset();
+
+                // Encerra o modo de edição.
+                clienteEmEdicao = null;
+
+                // Restaura o texto do botão principal.
+                btnSalvarCliente.textContent = "Salvar Cliente";
+
+                // Oculta o botão Cancelar Edição.
+                btnCancelarEdicao.hidden = true;
+            }
+
+            // Atualiza a lista, respeitando a pesquisa atual.
+            pesquisarCliente.dispatchEvent(
+                new Event("input")
+            );
+
+            // Confirma a exclusão.
+            alert("Cliente excluído com sucesso!");
+
+        });
+        // Adiciona o botão Excluir ao cartão.
+        div.appendChild(botaoExcluir);
+        // Adiciona o cartão completo à lista de clientes.
         listaClientes.appendChild(div);
     });  
 }

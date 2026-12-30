@@ -115,7 +115,7 @@ implementar armazenamento centralizado e controles de segurança.
 - [x] Edição de clientes.
 - [x] Salvar alterações.
 - [x] Cancelar edição.
-- [ ] Exclusão de clientes.
+- [x] Exclusão de clientes com confirmação.
 - [ ] Contador de clientes cadastrados.
 - [ ] Cadastro de eventos.
 - [ ] Vinculação de eventos aos clientes.

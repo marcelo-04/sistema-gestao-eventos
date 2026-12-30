@@ -179,3 +179,42 @@ footer strong {
 .btn-cancelar[hidden] {
     display: none;
 }
+
+/* BOTÃO EXCLUIR CLIENTE */
+
+.btn-excluir {
+
+    /* Cor vermelha para indicar exclusão */
+    background-color: #e74c3c;
+
+    /* Cor do texto */
+    color: white;
+
+    /* Espaçamento interno */
+    padding: 8px 15px;
+
+    /* Espaçamento superior */
+    margin-top: 10px;
+
+    /* Espaçamento à esquerda do botão Editar */
+    margin-left: 10px;
+
+    /* Cantos arredondados */
+    border-radius: 5px;
+
+    /* Cursor de clique */
+    cursor: pointer;
+}
+
+/* Efeito ao passar o mouse */
+.btn-excluir:hover {
+    background-color: #c0392b;
+}
+
+/* Ajuste para telas pequenas */
+@media (max-width: 600px) {
+    .btn-excluir {
+        margin-left: 0;
+    }
+
+}
