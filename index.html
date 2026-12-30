@@ -40,8 +40,20 @@
                     <label for="endereco">Endereço</label>
                     <input type="text" id="endereco" placeholder="Digite o endereço" maxlength="200">
 
-                    <!-- Botão de cadastro -->
-                    <button type="submit">Salvar Cliente</button>
+                    <!-- Botão utilizado para cadastrar ou atualizar clientes -->
+                    <button type="submit" id="btnSalvarCliente">
+                        Salvar Cliente
+                    </button>
+
+                    <!-- Botão para cancelar a edição de um cliente -->
+                    <button 
+                        type="button"
+                        id="btnCancelarEdicao"
+                        class="btn-cancelar"
+                        hidden
+                    >
+                        Cancelar Edição
+                    </button>
                 </form>
 
             </section>

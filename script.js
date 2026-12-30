@@ -1,3 +1,6 @@
+/* ==========================================
+   BOTÃO SALVAR CLIENTE
+========================================== */
 /* 1. CAPTURAR ELEMENTOS DO HTML */
 // Localiza o formulário pelo ID.
 const formCliente = document.getElementById("formCliente");
@@ -7,6 +10,12 @@ const listaClientes = document.getElementById("listaClientes");
 
 // Localiza o campo de pesquisa no HTML.
 const pesquisarCliente = document.getElementById("pesquisarCliente");
+
+// Localiza o botão responsável por salvar clientes.
+const btnSalvarCliente = document.getElementById("btnSalvarCliente");
+
+// Localiza o botão Cancelar Edição.
+const btnCancelarEdicao = document.getElementById("btnCancelarEdicao");
 
 /* 2. CARREGAR CLIENTES SALVOS */
 // Recupera os clientes armazenados no navegador.
@@ -139,6 +148,12 @@ formCliente.addEventListener("submit", function(event) {
     // Encerra o modo de edição.
     clienteEmEdicao = null;
 
+    // Restaura o texto original do botão.
+    btnSalvarCliente.textContent = "Salvar Cliente";
+
+    // Oculta o botão Cancelar Edição após salvar.
+    btnCancelarEdicao.hidden = true;
+
     /* ATUALIZAR LISTA */
     mostrarClientes();
 
@@ -230,6 +245,12 @@ function mostrarClientes(lista = clientes) {
             // Guarda o ID do cliente selecionado
             clienteEmEdicao = cliente.id;
 
+            // Altera o texto do botão para indicar qu estamos editando
+            btnSalvarCliente.textContent = "Salvar Alterações";
+
+            // Mostra o botão Cancelar Edição.
+            btnCancelarEdicao.hidden = false;
+
             // Preencher o formulário com os dados do cliente
             document.getElementById("nome").value = cliente.nome;
             document.getElementById("telefone").value = cliente.telefone;
@@ -287,6 +308,25 @@ pesquisarCliente.addEventListener("input", function() {
 
     // Atualiza a lista com os resultados
     mostrarClientes(clientesFiltrados);
+});
+
+/* CANCELAR EDIÇÃO DE CLIENTE */
+
+// Detecta o clique no botão Cancelar Edição.
+btnCancelarEdicao.addEventListener("click", function() {
+
+    // Limpa os campos do formulário.
+    formCliente.reset();
+
+    // Encerra o modo de edição.
+    clienteEmEdicao = null;
+
+    // Restaura o texto do botão principal.
+    btnSalvarCliente.textContent = "Salvar Cliente";
+
+    // Oculta novamente o botão Cancelar Edição.
+    btnCancelarEdicao.hidden = true;
+
 });
 
 /* 6. INICIALIZAR SISTEMA */

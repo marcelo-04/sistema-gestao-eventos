@@ -163,3 +163,19 @@ footer strong {
 .btn-editar:hover {
     background-color: #2980b9;
 }
+
+/* BOTÃO CANCELAR EDIÇÃO */
+.btn-cancelar {
+    background-color: #e74c3c;
+    color: white;
+    margin-top: 10px;
+}
+
+.btn-cancelar:hover {
+    background-color: #c0392b;
+}
+
+/* Garante que o botão fique oculto quando necessário */
+.btn-cancelar[hidden] {
+    display: none;
+}
